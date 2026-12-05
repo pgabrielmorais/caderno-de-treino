@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600">
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2937; }
+    .h { font-size: 22px; font-weight: 700; }
+    .t { font-size: 15px; font-weight: 600; }
+    .m { font-size: 13px; font-weight: 600; font-family: Consolas, "Courier New", monospace; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .c { stroke: #6b7280; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect width="1100" height="600" fill="#ffffff"/>
+  <text x="550" y="40" text-anchor="middle" class="h">Organograma de módulos do backend</text>
+
+  <!-- raiz -->
+  <rect x="420" y="65" width="260" height="65" rx="10" fill="#1f2937"/>
+  <text x="550" y="94" text-anchor="middle" class="t" style="fill:#ffffff">caderno-de-treino-api</text>
+  <text x="550" y="114" text-anchor="middle" class="s" style="fill:#d1d5db">br.com.cadernodetreino.api</text>
+
+  <!-- conectores raiz -> grupos -->
+  <path d="M550,130 L550,160 M145,160 L955,160 M145,160 L145,190 M415,160 L415,190 M685,160 L685,190 M955,160 L955,190" class="c"/>
+
+  <!-- ===== Identidade ===== -->
+  <rect x="30" y="190" width="230" height="50" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="145" y="221" text-anchor="middle" class="t">Identidade</text>
+  <path d="M50,240 L50,382 M50,316 L70,316 M50,382 L70,382" class="c"/>
+  <rect x="70" y="290" width="190" height="52" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="82" y="311" class="m">auth</text>
+  <text x="82" y="330" class="s">login, refresh token, emissão JWT</text>
+  <rect x="70" y="356" width="190" height="52" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="82" y="377" class="m">usuario</text>
+  <text x="82" y="396" class="s">perfil, preferências, unidade kg/lb</text>
+
+  <!-- ===== Treino ===== -->
+  <rect x="300" y="190" width="230" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="415" y="221" text-anchor="middle" class="t">Treino (núcleo)</text>
+  <path d="M320,240 L320,514 M320,316 L340,316 M320,382 L340,382 M320,448 L340,448 M320,514 L340,514" class="c"/>
+  <rect x="340" y="290" width="190" height="52" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="352" y="311" class="m">exercicio</text>
+  <text x="352" y="330" class="s">catálogo, grupo muscular, equip.</text>
+  <rect x="340" y="356" width="190" height="52" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="352" y="377" class="m">plano</text>
+  <text x="352" y="396" class="s">planos, divisões A/B/C, prescrição</text>
+  <rect x="340" y="422" width="190" height="52" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="352" y="443" class="m">sessao</text>
+  <text x="352" y="462" class="s">execução e registro de séries</text>
+  <rect x="340" y="488" width="190" height="52" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="352" y="509" class="m">progressao</text>
+  <text x="352" y="528" class="s">sugestão de carga, deload</text>
+
+  <!-- ===== Acompanhamento ===== -->
+  <rect x="570" y="190" width="230" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="685" y="221" text-anchor="middle" class="t">Acompanhamento</text>
+  <path d="M590,240 L590,448 M590,316 L610,316 M590,382 L610,382 M590,448 L610,448" class="c"/>
+  <rect x="610" y="290" width="190" height="52" rx="6" fill="#ffffff" stroke="#2563eb"/>
+  <text x="622" y="311" class="m">estatistica</text>
+  <text x="622" y="330" class="s">volume semanal, PRs, 1RM estimado</text>
+  <rect x="610" y="356" width="190" height="52" rx="6" fill="#ffffff" stroke="#2563eb"/>
+  <text x="622" y="377" class="m">corpo</text>
+  <text x="622" y="396" class="s">peso, medidas, fotos de progresso</text>
+  <rect x="610" y="422" width="190" height="52" rx="6" fill="#ffffff" stroke="#2563eb"/>
+  <text x="622" y="443" class="m">notificacao</text>
+  <text x="622" y="462" class="s">lembretes de treino, push</text>
+
+  <!-- ===== Compartilhado ===== -->
+  <rect x="840" y="190" width="230" height="50" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="955" y="221" text-anchor="middle" class="t">Compartilhado (shared)</text>
+  <path d="M860,240 L860,514 M860,316 L880,316 M860,382 L880,382 M860,448 L880,448 M860,514 L880,514" class="c"/>
+  <rect x="880" y="290" width="190" height="52" rx="6" fill="#ffffff" stroke="#6b7280"/>
+  <text x="892" y="311" class="m">config</text>
+  <text x="892" y="330" class="s">beans, CORS, OpenAPI</text>
+  <rect x="880" y="356" width="190" height="52" rx="6" fill="#ffffff" stroke="#6b7280"/>
+  <text x="892" y="377" class="m">security</text>
+  <text x="892" y="396" class="s">SecurityFilterChain, JWT, roles</text>
+  <rect x="880" y="422" width="190" height="52" rx="6" fill="#ffffff" stroke="#6b7280"/>
+  <text x="892" y="443" class="m">exception</text>
+  <text x="892" y="462" class="s">handler global (ProblemDetail)</text>
+  <rect x="880" y="488" width="190" height="52" rx="6" fill="#ffffff" stroke="#6b7280"/>
+  <text x="892" y="509" class="m">common</text>
+  <text x="892" y="528" class="s">auditoria, paginação, utilitários</text>
+
+  <text x="550" y="580" text-anchor="middle" class="s">Cada caixa é um pacote Java. Módulos conversam por serviços públicos ou eventos de domínio — nunca pelo repositório do outro.</text>
+</svg>

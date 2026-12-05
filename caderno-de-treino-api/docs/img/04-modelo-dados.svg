@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780">
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2937; }
+    .h { font-size: 22px; font-weight: 700; }
+    .th { font-size: 14px; font-weight: 700; fill: #ffffff; font-family: Consolas, "Courier New", monospace; }
+    .f { font-size: 12px; font-family: Consolas, "Courier New", monospace; fill: #1f2937; }
+    .k { font-size: 12px; font-family: Consolas, "Courier New", monospace; fill: #b45309; font-weight: 700; }
+    .fk { font-size: 12px; font-family: Consolas, "Courier New", monospace; fill: #2563eb; }
+    .card { font-size: 12px; font-weight: 700; fill: #6b7280; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .r { stroke: #6b7280; stroke-width: 1.5; fill: none; }
+    .box { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.2; }
+  </style>
+  <rect width="1100" height="780" fill="#ffffff"/>
+  <text x="550" y="38" text-anchor="middle" class="h">Modelo de dados (PostgreSQL)</text>
+
+  <!-- ===== Coluna 1 ===== -->
+  <!-- usuario 80..240 -->
+  <rect x="40" y="80" width="280" height="160" rx="6" class="box"/>
+  <rect x="40" y="80" width="280" height="30" rx="6" fill="#7c3aed"/>
+  <text x="52" y="100" class="th">usuario</text>
+  <text x="52" y="130" class="k">id</text>
+  <text x="52" y="150" class="f">nome</text>
+  <text x="52" y="170" class="f">email (único)</text>
+  <text x="52" y="190" class="f">senha_hash</text>
+  <text x="52" y="210" class="f">unidade_peso (KG/LB)</text>
+  <text x="52" y="230" class="f">criado_em</text>
+
+  <!-- medida_corporal 300..460 -->
+  <rect x="40" y="300" width="280" height="160" rx="6" class="box"/>
+  <rect x="40" y="300" width="280" height="30" rx="6" fill="#2563eb"/>
+  <text x="52" y="320" class="th">medida_corporal</text>
+  <text x="52" y="350" class="k">id</text>
+  <text x="52" y="370" class="fk">usuario_id → usuario</text>
+  <text x="52" y="390" class="f">data</text>
+  <text x="52" y="410" class="f">peso_kg</text>
+  <text x="52" y="430" class="f">gordura_pct</text>
+  <text x="52" y="450" class="f">medidas (jsonb: braço, cintura…)</text>
+
+  <!-- recorde_pessoal 500..660 -->
+  <rect x="40" y="500" width="280" height="160" rx="6" class="box"/>
+  <rect x="40" y="500" width="280" height="30" rx="6" fill="#2563eb"/>
+  <text x="52" y="520" class="th">recorde_pessoal</text>
+  <text x="52" y="550" class="k">id</text>
+  <text x="52" y="570" class="fk">usuario_id → usuario</text>
+  <text x="52" y="590" class="fk">exercicio_id → exercicio</text>
+  <text x="52" y="610" class="f">tipo (CARGA / 1RM / VOLUME)</text>
+  <text x="52" y="630" class="f">valor</text>
+  <text x="52" y="650" class="fk">serie_id → serie_executada</text>
+
+  <!-- ===== Coluna 2 ===== -->
+  <!-- plano_treino 80..240 -->
+  <rect x="410" y="80" width="280" height="160" rx="6" class="box"/>
+  <rect x="410" y="80" width="280" height="30" rx="6" fill="#16a34a"/>
+  <text x="422" y="100" class="th">plano_treino</text>
+  <text x="422" y="130" class="k">id</text>
+  <text x="422" y="150" class="fk">usuario_id → usuario</text>
+  <text x="422" y="170" class="f">nome</text>
+  <text x="422" y="190" class="f">objetivo (HIPERTROFIA, FORÇA…)</text>
+  <text x="422" y="210" class="f">ativo</text>
+  <text x="422" y="230" class="f">data_inicio / data_fim</text>
+
+  <!-- divisao_treino 290..430 -->
+  <rect x="410" y="290" width="280" height="140" rx="6" class="box"/>
+  <rect x="410" y="290" width="280" height="30" rx="6" fill="#16a34a"/>
+  <text x="422" y="310" class="th">divisao_treino</text>
+  <text x="422" y="340" class="k">id</text>
+  <text x="422" y="360" class="fk">plano_id → plano_treino</text>
+  <text x="422" y="380" class="f">nome ("A - Peito e tríceps")</text>
+  <text x="422" y="400" class="f">ordem</text>
+  <text x="422" y="420" class="f">dias_semana</text>
+
+  <!-- exercicio_prescrito 470..730 -->
+  <rect x="410" y="470" width="280" height="260" rx="6" class="box"/>
+  <rect x="410" y="470" width="280" height="30" rx="6" fill="#16a34a"/>
+  <text x="422" y="490" class="th">exercicio_prescrito</text>
+  <text x="422" y="520" class="k">id</text>
+  <text x="422" y="540" class="fk">divisao_id → divisao_treino</text>
+  <text x="422" y="560" class="fk">exercicio_id → exercicio</text>
+  <text x="422" y="580" class="f">ordem</text>
+  <text x="422" y="600" class="f">series</text>
+  <text x="422" y="620" class="f">reps_min / reps_max</text>
+  <text x="422" y="640" class="f">carga_kg</text>
+  <text x="422" y="660" class="f">descanso_seg</text>
+  <text x="422" y="680" class="f">rir_alvo</text>
+  <text x="422" y="700" class="f">metodo (NORMAL, DROP, BI_SET…)</text>
+  <text x="422" y="720" class="f">observacao</text>
+
+  <!-- ===== Coluna 3 ===== -->
+  <!-- exercicio 80..220 -->
+  <rect x="780" y="80" width="280" height="140" rx="6" class="box"/>
+  <rect x="780" y="80" width="280" height="30" rx="6" fill="#d97706"/>
+  <text x="792" y="100" class="th">exercicio</text>
+  <text x="792" y="130" class="k">id</text>
+  <text x="792" y="150" class="f">nome</text>
+  <text x="792" y="170" class="f">grupo_muscular</text>
+  <text x="792" y="190" class="f">equipamento</text>
+  <text x="792" y="210" class="fk">usuario_id (nulo = catálogo global)</text>
+
+  <!-- sessao_treino 270..450 -->
+  <rect x="780" y="270" width="280" height="180" rx="6" class="box"/>
+  <rect x="780" y="270" width="280" height="30" rx="6" fill="#16a34a"/>
+  <text x="792" y="290" class="th">sessao_treino</text>
+  <text x="792" y="320" class="k">id</text>
+  <text x="792" y="340" class="fk">usuario_id → usuario</text>
+  <text x="792" y="360" class="fk">divisao_id → divisao_treino</text>
+  <text x="792" y="380" class="f">inicio</text>
+  <text x="792" y="400" class="f">fim</text>
+  <text x="792" y="420" class="f">rpe_sessao (1–10)</text>
+  <text x="792" y="440" class="f">observacao</text>
+
+  <!-- serie_executada 490..690 -->
+  <rect x="780" y="490" width="280" height="200" rx="6" class="box"/>
+  <rect x="780" y="490" width="280" height="30" rx="6" fill="#16a34a"/>
+  <text x="792" y="510" class="th">serie_executada</text>
+  <text x="792" y="540" class="k">id</text>
+  <text x="792" y="560" class="fk">sessao_id → sessao_treino</text>
+  <text x="792" y="580" class="fk">exercicio_id → exercicio</text>
+  <text x="792" y="600" class="f">numero</text>
+  <text x="792" y="620" class="f">reps</text>
+  <text x="792" y="640" class="f">carga_kg</text>
+  <text x="792" y="660" class="f">rir</text>
+  <text x="792" y="680" class="f">descanso_real_seg</text>
+
+  <!-- ===== Relacionamentos ===== -->
+  <!-- usuario 1-N plano -->
+  <path d="M320,125 L410,125" class="r"/>
+  <text x="326" y="119" class="card">1</text><text x="396" y="119" class="card">N</text>
+  <!-- usuario 1-N medida -->
+  <path d="M180,240 L180,300" class="r"/>
+  <text x="186" y="256" class="card">1</text><text x="186" y="294" class="card">N</text>
+  <!-- medida/recorde ligados a usuario (via coluna) -->
+  <path d="M30,160 L30,580 L40,580" class="r"/>
+  <path d="M40,160 L30,160" class="r"/>
+  <text x="16" y="174" class="card">1</text><text x="26" y="574" class="card" text-anchor="end">N</text>
+  <!-- plano 1-N divisao -->
+  <path d="M550,240 L550,290" class="r"/>
+  <text x="556" y="256" class="card">1</text><text x="556" y="284" class="card">N</text>
+  <!-- divisao 1-N prescrito -->
+  <path d="M550,430 L550,470" class="r"/>
+  <text x="556" y="446" class="card">1</text><text x="556" y="464" class="card">N</text>
+  <!-- divisao 1-N sessao -->
+  <path d="M690,360 L780,360" class="r"/>
+  <text x="696" y="354" class="card">1</text><text x="766" y="354" class="card">N</text>
+  <!-- exercicio 1-N prescrito -->
+  <path d="M780,160 L740,160 L740,560 L690,560" class="r"/>
+  <text x="766" y="154" class="card">1</text><text x="696" y="554" class="card">N</text>
+  <!-- sessao 1-N serie -->
+  <path d="M920,450 L920,490" class="r"/>
+  <text x="926" y="466" class="card">1</text><text x="926" y="484" class="card">N</text>
+  <!-- exercicio 1-N serie -->
+  <path d="M1060,150 L1085,150 L1085,580 L1060,580" class="r"/>
+  <text x="1066" y="144" class="card">1</text><text x="1066" y="574" class="card">N</text>
+
+  <text x="40" y="760" class="s">Laranja = chave primária (UUID) · Azul = chave estrangeira · Toda tabela tem criado_em / atualizado_em (auditoria JPA).</text>
+</svg>

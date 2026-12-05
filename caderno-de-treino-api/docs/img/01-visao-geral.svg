@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2937; }
+    .h { font-size: 22px; font-weight: 700; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .l { font-size: 11px; fill: #374151; }
+    .line { stroke: #374151; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="500" y="40" text-anchor="middle" class="h">Caderno de Treino · Visão geral do sistema</text>
+
+  <!-- Clientes -->
+  <rect x="150" y="80" width="260" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="280" y="115" text-anchor="middle" class="t">Aplicação Web</text>
+  <text x="280" y="137" text-anchor="middle" class="s">React + TypeScript (SPA)</text>
+  <text x="280" y="155" text-anchor="middle" class="s">planejar treinos · ver evolução</text>
+
+  <rect x="590" y="80" width="260" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="720" y="115" text-anchor="middle" class="t">Aplicativo Mobile</text>
+  <text x="720" y="137" text-anchor="middle" class="s">React Native / Flutter</text>
+  <text x="720" y="155" text-anchor="middle" class="s">executar treino · timer · offline-first</text>
+
+  <path d="M280,170 L280,238" class="line" marker-end="url(#a)"/>
+  <path d="M720,170 L720,238" class="line" marker-end="url(#a)"/>
+  <text x="500" y="210" text-anchor="middle" class="l">HTTPS · REST/JSON · Authorization: Bearer &lt;JWT&gt;</text>
+
+  <!-- API -->
+  <rect x="150" y="240" width="700" height="160" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="500" y="268" text-anchor="middle" class="t">caderno-de-treino-api</text>
+  <text x="500" y="287" text-anchor="middle" class="s">Spring Boot 4 · Java 17 · monólito modular</text>
+
+  <g>
+    <rect x="170" y="300" width="150" height="36" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="245" y="323" text-anchor="middle" class="l">auth / usuario</text>
+    <rect x="340" y="300" width="150" height="36" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="415" y="323" text-anchor="middle" class="l">exercicio</text>
+    <rect x="510" y="300" width="150" height="36" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="585" y="323" text-anchor="middle" class="l">plano</text>
+    <rect x="680" y="300" width="150" height="36" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="755" y="323" text-anchor="middle" class="l">sessao</text>
+
+    <rect x="170" y="346" width="150" height="36" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="245" y="369" text-anchor="middle" class="l">progressao</text>
+    <rect x="340" y="346" width="150" height="36" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="415" y="369" text-anchor="middle" class="l">estatistica</text>
+    <rect x="510" y="346" width="150" height="36" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="585" y="369" text-anchor="middle" class="l">corpo</text>
+    <rect x="680" y="346" width="150" height="36" rx="6" fill="#ffffff" stroke="#16a34a"/>
+    <text x="755" y="369" text-anchor="middle" class="l">notificacao</text>
+  </g>
+
+  <!-- Infra -->
+  <path d="M180,400 L180,478" class="line" marker-end="url(#a)"/>
+  <text x="190" y="445" class="l">JPA / JDBC</text>
+  <path d="M500,400 L500,478" class="line" marker-end="url(#a)"/>
+  <text x="510" y="445" class="l">S3 API (URL pré-assinada)</text>
+  <path d="M820,400 L820,478" class="line" marker-end="url(#a)"/>
+  <text x="830" y="445" class="l">HTTP</text>
+
+  <rect x="60" y="480" width="240" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="180" y="512" text-anchor="middle" class="t">PostgreSQL</text>
+  <text x="180" y="534" text-anchor="middle" class="s">dados · migrações com Flyway</text>
+
+  <rect x="380" y="480" width="240" height="80" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="500" y="512" text-anchor="middle" class="t">Object Storage</text>
+  <text x="500" y="534" text-anchor="middle" class="s">MinIO (dev) / S3 · fotos de progresso</text>
+
+  <rect x="700" y="480" width="240" height="80" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="820" y="512" text-anchor="middle" class="t">Serviço de Push</text>
+  <text x="820" y="534" text-anchor="middle" class="s">FCM / Web Push · lembretes</text>
+
+  <!-- push -> app -->
+  <path d="M940,520 L970,520 L970,125 L852,125" class="line" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="962" y="330" class="l" transform="rotate(-90 962 330)" text-anchor="middle">notificação no celular</text>
+
+  <text x="500" y="600" text-anchor="middle" class="s">Tudo roda localmente via docker compose (Postgres, MinIO); em produção, um container da API + banco gerenciado.</text>
+</svg>

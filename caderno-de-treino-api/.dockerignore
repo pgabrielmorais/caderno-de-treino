@@ -1,0 +1,10 @@
+# O que NÃO vai para dentro da imagem (build mais rápido e sem segredos)
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+config/
+docs/
+database/
+HELP.md

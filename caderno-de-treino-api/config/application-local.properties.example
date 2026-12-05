@@ -1,0 +1,10 @@
+# Copie este arquivo para config/application-local.properties (mesma pasta)
+# e preencha. O Spring Boot carrega ./config/ automaticamente e esses valores
+# substituem os de src/main/resources/application-local.properties.
+# O arquivo copiado fica fora do Git (.gitignore).
+
+spring.datasource.password=SUA_SENHA_DO_POSTGRES
+
+# Descomente se o seu banco/usuário/porta forem diferentes:
+#spring.datasource.url=jdbc:postgresql://localhost:5432/caderno_treino
+#spring.datasource.username=postgres

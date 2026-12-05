@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2937; }
+    .h { font-size: 22px; font-weight: 700; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .l { font-size: 11px; fill: #374151; }
+    .mono { font-family: Consolas, "Courier New", monospace; font-size: 13px; fill: #1f2937; }
+    .line { stroke: #374151; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect width="920" height="600" fill="#ffffff"/>
+  <text x="460" y="40" text-anchor="middle" class="h">Camadas dentro de cada módulo</text>
+
+  <text x="290" y="75" text-anchor="middle" class="l">HTTP request (Web / App)</text>
+  <path d="M290,80 L290,98" class="line" marker-end="url(#a)"/>
+
+  <rect x="60" y="100" width="460" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="80" y="128" class="t">api</text>
+  <text x="80" y="150" class="s">@RestController · DTOs (records) · Bean Validation · mappers</text>
+  <path d="M290,170 L290,198" class="line" marker-end="url(#a)"/>
+
+  <rect x="60" y="200" width="460" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="80" y="228" class="t">application</text>
+  <text x="80" y="250" class="s">Services / casos de uso · @Transactional · publica eventos</text>
+  <path d="M290,270 L290,298" class="line" marker-end="url(#a)"/>
+
+  <rect x="60" y="300" width="460" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="80" y="328" class="t">domain</text>
+  <text x="80" y="350" class="s">Entidades JPA · enums · regras de negócio (ex.: cálculo de 1RM)</text>
+  <path d="M290,370 L290,398" class="line" marker-end="url(#a)"/>
+
+  <rect x="60" y="400" width="460" height="70" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="80" y="428" class="t">infrastructure</text>
+  <text x="80" y="450" class="s">Spring Data repositories · integrações (S3, push)</text>
+  <path d="M290,470 L290,498" class="line" marker-end="url(#a)"/>
+
+  <rect x="190" y="500" width="200" height="50" rx="25" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="290" y="530" text-anchor="middle" class="t">PostgreSQL</text>
+
+  <!-- árvore de exemplo -->
+  <rect x="570" y="100" width="300" height="370" rx="10" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="590" y="128" class="t">Exemplo: módulo plano</text>
+  <text x="590" y="160" class="mono">plano/</text>
+  <text x="590" y="182" class="mono">├─ api/</text>
+  <text x="590" y="204" class="mono">│  ├─ PlanoController</text>
+  <text x="590" y="226" class="mono">│  └─ dto/PlanoRequest, Response</text>
+  <text x="590" y="248" class="mono">├─ application/</text>
+  <text x="590" y="270" class="mono">│  └─ PlanoService</text>
+  <text x="590" y="292" class="mono">├─ domain/</text>
+  <text x="590" y="314" class="mono">│  ├─ PlanoTreino</text>
+  <text x="590" y="336" class="mono">│  ├─ DivisaoTreino</text>
+  <text x="590" y="358" class="mono">│  ├─ ExercicioPrescrito</text>
+  <text x="590" y="380" class="mono">│  └─ MetodoTreino (enum)</text>
+  <text x="590" y="402" class="mono">└─ infrastructure/</text>
+  <text x="590" y="424" class="mono">   └─ PlanoRepository</text>
+
+  <text x="570" y="510" class="s">Regra: a dependência só aponta para baixo.</text>
+  <text x="570" y="530" class="s">O controller nunca expõe a entidade JPA;</text>
+  <text x="570" y="550" class="s">ele recebe e devolve DTOs.</text>
+</svg>
