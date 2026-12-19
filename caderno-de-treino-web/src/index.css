@@ -1,0 +1,55 @@
+/*
+ * Estilos globais. Quase todo o estilo fica direto nos componentes, com classes do Tailwind.
+ * Aqui só ficam: a importação do Tailwind, as CORES DO TEMA (use bg-primaria, text-suave... em vez
+ * de escrever cores soltas) e alguns ajustes da página inteira.
+ */
+@import 'tailwindcss';
+
+/* Modo escuro segue a preferência do sistema operacional (classes dark:...). */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Tema claro. Cada --color-X vira classes bg-X, text-X, border-X... */
+  --color-fundo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #0f172a;
+  --color-suave: #64748b;
+  --color-borda: #e2e8f0;
+  --color-primaria: #2563eb;
+  --color-primaria-escura: #1d4ed8;
+  --color-primaria-texto: #ffffff;
+  --color-perigo: #dc2626;
+  --color-sucesso: #16a34a;
+  --color-alerta: #d97706;
+  --color-destaque: #eff6ff;
+
+  /* Cores das séries dos gráficos (paleta categórica validada para daltonismo; ordem fixa). */
+  --color-serie-1: #257de0;
+  --color-serie-2: #f47230;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fundo: #0b1120;
+    --color-superficie: #111827;
+    --color-texto: #e5e7eb;
+    --color-suave: #94a3b8;
+    --color-borda: #1f2937;
+    --color-primaria: #3b82f6;
+    --color-primaria-escura: #2563eb;
+    --color-destaque: #172554;
+    --color-serie-1: #338ced;
+    --color-serie-2: #e76624;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply bg-fundo font-sans text-texto antialiased;
+  min-width: 360px;
+}
